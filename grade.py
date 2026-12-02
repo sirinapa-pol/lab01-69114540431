@@ -1,4 +1,6 @@
 def to_grade(score):
+    if score < 0 or score > 100:
+        raise ValueError("score must be between 0 and 100")
     if score >= 80:
         return "A"
     elif score >= 70:
@@ -12,8 +14,7 @@ def to_grade(score):
 
 
 def average(scores):
-    return sum(scores) / len(scores)
-
+    return round(sum(scores) / len(scores), 2)
 
 if __name__ == "__main__":
     scores = [85, 72, 64, 91]
